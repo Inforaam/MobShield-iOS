@@ -112,13 +112,30 @@ final class IntegrityAvailabilityTests: XCTestCase {
         XCTAssertLessThan(Date().timeIntervalSince(start), 2)
     }
 
+    func testRunner_busyGlobalQueue_stillTimesOut() async {
+        let blockers = ProcessInfo.processInfo.activeProcessorCount * 4
+        for _ in 0..<blockers {
+            DispatchQueue.global(qos: .utility).async { Thread.sleep(forTimeInterval: 1.5) }
+        }
+        let start = Date()
+        let result = await IntegrityCheckRunner.run(timeoutNs: 50_000_000) {
+            Thread.sleep(forTimeInterval: 2)
+            return nil
+        }
+        XCTAssertEqual(.timedOut, result)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 1)
+    }
+
     func testModule_storeBuildWithoutProfile_emitsNothing() async throws {
         let config = try MobShieldConfig.make(expectedSigners: [digest], expectedPackageId: "com.example.app")
         let bundle = MockIntegrityBundle(bundleIdentifier: "com.example.app", bundleURL: bundleURL)
         let module = IntegrityDetectionModule(
             config: config,
             bundle: bundle,
-            secCode: LiveSecCodeProvider(bundle: bundle)
+            secCode: LiveSecCodeProvider(bundle: bundle),
+            appTransactions: MockAppTransactionProvider(result: .verified(bundleId: "com.example.app")),
+            isSimulator: false,
+            isiOSAppOnMac: false
         )
         let signals = await module.scan()
         XCTAssertEqual([], signals.map(\.name))
@@ -135,12 +152,16 @@ final class IntegrityAvailabilityTests: XCTestCase {
             secCode: MockSecCodeProvider(
                 signingInfo: IntegritySigningInfo(certificateDigests: [], teamIdentifier: nil, bundleIdentifier: nil),
                 error: IntegritySecCodeError.missingSigningInfo
-            )
+            ),
+            appTransactions: MockAppTransactionProvider(result: .unsupported),
+            isSimulator: false,
+            isiOSAppOnMac: false
         )
         let signals = await module.scan()
         XCTAssertEqual([IntegritySignalDefaults.checkUnavailable], signals.map(\.name))
         XCTAssertEqual(
-            "provisioning:bundle_url_missing,resource:bundle_url_missing,sec_code:sec_code_unavailable",
+            "provisioning:bundle_url_missing,receipt:bundle_url_missing,resource:bundle_url_missing,"
+                + "sec_code:sec_code_unavailable",
             signals.first?.evidence["checks"]
         )
         let events = SignalAggregator(config: config).aggregate(signals: signals)
@@ -153,7 +174,10 @@ final class IntegrityAvailabilityTests: XCTestCase {
             config: config,
             scanTimeoutMs: 50,
             bundle: MockIntegrityBundle(bundleURL: bundleURL),
-            secCode: SlowSecCodeProvider()
+            secCode: SlowSecCodeProvider(),
+            appTransactions: MockAppTransactionProvider(result: .unsupported),
+            isSimulator: false,
+            isiOSAppOnMac: false
         )
         let signals = await module.scan()
         XCTAssertEqual("sec_code:timeout", signals.first { $0.name == IntegritySignalDefaults.checkUnavailable }?

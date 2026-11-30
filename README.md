@@ -139,11 +139,15 @@ Common configuration (all optional):
 let config = try MobShieldConfig.builder()
     .periodicIntervalSec(30)                 // rescan every 30s (default: one scan at start)
     .expectedPackageId("com.example.app")    // anchor bundle-id integrity
-    .expectedSigners(["<sha256-hex>"])       // anchor code-signing integrity
+    .expectedTeamId("ABCDE12345")            // anchor the code signature's Team ID
+    .allowedDistributions(AppDistribution.store) // App Store and TestFlight only
     .detectOnly(false)                       // opt in to termination
     .terminationPolicy(.exitOnCritical)      // kill the process on a critical threat
     .build()
 ```
+
+To fill in the integrity values, read `IntegrityAnchors.current().configSnippet` from a TestFlight
+build; see [docs/detection/ios-integrity.md](docs/detection/ios-integrity.md#getting-the-values).
 
 Before turning termination on, read [docs/termination.md](docs/termination.md): termination needs a
 signal that is strong on its own, `terminateOn` limits which threat types can end the process (the
