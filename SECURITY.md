@@ -10,7 +10,7 @@
 
 **Please do not open public GitHub issues for security vulnerabilities.**
 
-Email: security@mobshield.dev (placeholder; replace before public launch)
+Email: krutik.poojara@gmail.com
 
 Include:
 
