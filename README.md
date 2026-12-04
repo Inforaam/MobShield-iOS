@@ -2,7 +2,7 @@
 
 Open-source mobile app hardening for iOS: modular RASP detectors, signal aggregation, and server-verifiable reports.
 
-[![iOS CI](https://github.com/Inforaam/MobShield-iOS/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/Inforaam/MobShield-iOS/actions/workflows/ios-ci.yml)
+[![iOS CI](https://github.com/nandee-ai/MobShield-iOS/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/nandee-ai/MobShield-iOS/actions/workflows/ios-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Platform: iOS 15+](https://img.shields.io/badge/platform-iOS%2015%2B-lightgrey.svg)
 
@@ -42,7 +42,7 @@ MobShield raises the cost of an attack. Like any client-side protection, it can'
 | Simulator / automation | ✅ | ✅ | ✅ (simulator) |
 | Code-signing / tamper integrity | ✅ | ✅ | ✅ |
 | Backend-verifiable report | ✅ App Attest, your own server | AppiCrypt (commercial plan) | ❌ |
-| Platforms | iOS + [Android](https://github.com/Inforaam/MobShield-Android) | iOS, Android, Flutter, RN, Cordova, Capacitor | iOS |
+| Platforms | iOS + [Android](https://github.com/nandee-ai/MobShield-Android) | iOS, Android, Flutter, RN, Cordova, Capacitor | iOS |
 
 IOSSecuritySuite also offers proxy/VPN and Lockdown Mode detection plus active "deny" APIs, and freeRASP is ahead on cross-platform framework support. If you need those today, they're good choices. *Comparison based on each project's public README and license as of October 2026. Corrections are welcome via PR.*
 
@@ -67,7 +67,7 @@ IOSSecuritySuite also offers proxy/VPN and Lockdown Mode detection plus active "
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/Inforaam/MobShield-iOS", from: "1.1.0"),
+    .package(url: "https://github.com/nandee-ai/MobShield-iOS", from: "1.1.0"),
 ]
 ```
 
