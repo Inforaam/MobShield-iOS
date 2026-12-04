@@ -19,10 +19,10 @@ Pod::Spec.new do |s|
   s.version          = '1.1.2'
   s.summary          = 'MobShield iOS RASP library suite'
   s.description      = 'Runtime self-protection for iOS. See mobshield-spec/MOBSHIELD_SPEC.md.'
-  s.homepage         = 'https://github.com/Inforaam/MobShield-iOS'
+  s.homepage         = 'https://github.com/nandee-ai/MobShield-iOS'
   s.license          = { :type => 'Apache License, Version 2.0', :file => 'LICENSE' }
-  s.author           = { 'MobShield Contributors' => 'security@mobshield.dev' }
-  s.source           = { :git => 'https://github.com/Inforaam/MobShield-iOS.git', :tag => s.version.to_s }
+  s.author           = { 'MobShield Contributors' => 'krutik.poojara@gmail.com' }
+  s.source           = { :git => 'https://github.com/nandee-ai/MobShield-iOS.git', :tag => s.version.to_s }
   s.ios.deployment_target = '15.0'
   s.swift_version = '5.10'
 

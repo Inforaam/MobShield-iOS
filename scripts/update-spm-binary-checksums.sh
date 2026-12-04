@@ -20,8 +20,8 @@ set -euo pipefail
 
 VERSION="${1:?version required, e.g. 1.2.3}"
 DIST="${2:-./dist}"
-TAG="v${VERSION}"
-BASE="https://github.com/mobshield/mobshield/releases/download/${TAG}"
+TAG="${VERSION}"
+BASE="https://github.com/nandee-ai/MobShield-iOS/releases/download/${TAG}"
 
 for zip in "${DIST}"/*.zip; do
   [[ -f "${zip}" ]] || continue
